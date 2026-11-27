@@ -1159,6 +1159,159 @@
     }
   }
 
+  /* MOBILE-FIRST EXECUTIVE EXPERIENCE (<= 768px) */
+  .mobile-sticky-bar {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .topbar {
+      padding: 10px 14px;
+    }
+
+    .topbar-inner {
+      gap: 8px;
+    }
+
+    .brand-text span {
+      display: none;
+    }
+
+    /* Horizontal Swipeable Navigation Strip on Mobile */
+    .nav-pills {
+      order: 3;
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+
+    .workspace-shell {
+      margin: 14px auto 84px;
+      padding: 0 14px;
+      gap: 16px;
+    }
+
+    /* Compact Horizontal Executive Identity Card on Mobile */
+    .dossier-rail {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px 14px;
+      align-items: center;
+    }
+
+    .portrait-shell {
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+    }
+
+    .portrait-badge {
+      display: none;
+    }
+
+    .dossier-header-mobile {
+      min-width: 0;
+    }
+
+    .dossier-name {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .dossier-role {
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .dossier-actions {
+      grid-column: 1 / -1;
+      margin-top: 2px;
+    }
+
+    .wired-box {
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      padding-top: 12px;
+    }
+
+    .bento-card {
+      padding: 18px 16px;
+      border-radius: 20px;
+    }
+
+    .wheel-stage {
+      width: 172px;
+      height: 172px;
+    }
+
+    .wheel-svg-wrap {
+      width: 164px;
+      height: 164px;
+    }
+
+    /* Persistent Bottom Quick-Action Bar on Mobile */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 50;
+      background: rgba(42, 16, 24, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .mobile-sticky-bar .mini-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--champagne-mid);
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .mobile-sticky-bar .mini-id span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-sticky-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mobile-sticky-actions .btn-gold,
+    .mobile-sticky-actions .btn-ghost-light {
+      padding: 7px 11px;
+      font-size: 11.5px;
+    }
+  }
+
   @media (max-width: 600px) {
     .cs-tabs,
     .role-grid,
@@ -1236,8 +1389,10 @@
         </div>
       </div>
 
-      <h1 class="dossier-name serif">Hellen Onyinye Anoliefo</h1>
-      <p class="dossier-role">Executive Operations Architect • AI &amp; Automation Systems Builder</p>
+      <div class="dossier-header-mobile">
+        <h1 class="dossier-name serif">Hellen Onyinye Anoliefo</h1>
+        <p class="dossier-role">Executive Operations Architect • AI &amp; Automation Systems Builder</p>
+      </div>
 
       <div class="dossier-actions">
         <a class="btn-gold" href="mailto:hellenanoliefo@gmail.com">✉️ Email Hellen</a>
@@ -1510,6 +1665,18 @@
 
     </div>
   </main>
+
+  <!-- MOBILE PERSISTENT QUICK-CONTACT BAR -->
+  <div class="mobile-sticky-bar" aria-label="Mobile Quick Actions">
+    <div class="mini-id">
+      <i class="status-dot"></i>
+      <span>Hellen O. Anoliefo</span>
+    </div>
+    <div class="mobile-sticky-actions">
+      <a class="btn-gold" href="mailto:hellenanoliefo@gmail.com">✉️ Email</a>
+      <button class="btn-ghost-light" onclick="openBriefModal()">📄 Brief</button>
+    </div>
+  </div>
 
   <!-- EXECUTIVE BRIEF MODAL -->
   <div class="modal-backdrop" id="briefModal" onclick="if(event.target===this) closeBriefModal()">
@@ -2005,6 +2172,20 @@
       if (e.key === 'ArrowLeft') changeSlide(-1);
     }
   });
+
+  /* Touch Swipe Support for Mobile Slide Deck Mode */
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (currentMode !== 'slide') return;
+    const diffX = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diffX) > 55) {
+      changeSlide(diffX < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 
   function openBriefModal() {
     document.getElementById('briefModal').classList.add('open');
