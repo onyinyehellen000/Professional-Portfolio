@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hellen Onyinye Anoliefo — Executive Operations Architect &amp; Systems Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* Media Handlers Defined in Head to Prevent ReferenceErrors */
+  function handleVideoReady() {
+    var vid = document.getElementById('avatarVideo');
+    var img = document.getElementById('avatarImg');
+    var svg = document.getElementById('avatarFallbackSvg');
+    var badge = document.getElementById('mediaStatusBadge');
+    if (vid) vid.style.display = 'block';
+    if (img) img.style.display = 'none';
+    if (svg) svg.style.display = 'none';
+    if (badge) badge.textContent = 'Live Motion • intro.mp4';
+  }
+  function handleVideoError() {
+    var vid = document.getElementById('avatarVideo');
+    var img = document.getElementById('avatarImg');
+    var badge = document.getElementById('mediaStatusBadge');
+    if (vid) vid.style.display = 'none';
+    if (img) img.style.display = 'block';
+    if (badge) badge.textContent = 'Portrait • avatar.png';
+  }
+  function handlePhotoReady() {
+    var vid = document.getElementById('avatarVideo');
+    var img = document.getElementById('avatarImg');
+    var svg = document.getElementById('avatarFallbackSvg');
+    if ((!vid || vid.style.display === 'none') && img) {
+      img.style.display = 'block';
+      if (svg) svg.style.display = 'none';
+    }
+  }
+  function handlePhotoError() {
+    var img = document.getElementById('avatarImg');
+    var svg = document.getElementById('avatarFallbackSvg');
+    var badge = document.getElementById('mediaStatusBadge');
+    if (img) img.style.display = 'none';
+    if (svg) svg.style.display = 'block';
+    if (badge) badge.textContent = 'Executive Portrait';
+  }
+</script>
+<style>
+  :root {
+    --champagne-bg: #FAF4EC;
+    --champagne-mid: #F2E4D0;
+    --ivory-card: #FFFDFB;
+    --espresso: #2A1018;
+    --burgundy: #6E1734;
+    --wine: #8F2948;
+    --gold: #C6A15B;
+    --rose-gold: #B9857C;
+    --text-main: #2A1018;
+    --text-muted: #684C54;
+    --border-hairline: rgba(110, 23, 52, 0.14);
+    --border-gold: rgba(198, 161, 91, 0.45);
+    --shadow-soft: 0 12px 34px -10px rgba(42, 16, 24, 0.08);
+    --shadow-hover: 0 20px 44px -12px rgba(110, 23, 52, 0.16);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 12% 8%, #FFFBF5 0%, var(--champagne-bg) 48%, var(--champagne-mid) 100%);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  /* Subtle Internal Shimmer Sweep (Option C) */
+  .shimmer-surface {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-surface::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(242, 228, 208, 0.28) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(22deg);
+    animation: editorialShimmer 8.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes editorialShimmer {
+    0%, 58% { left: -75%; opacity: 0; }
+    68% { opacity: 1; }
+    100% { left: 135%; opacity: 0; }
+  }
+
+  /* Top Command Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(250, 244, 236, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 12px 24px;
+  }
+
+  .topbar-inner {
+    max-width: 1460px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-stamp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-monogram {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--espresso), var(--burgundy));
+    color: var(--champagne-mid);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+  }
+
+  .brand-text strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--espresso);
+    line-height: 1.2;
+  }
+
+  .brand-text span {
+    font-size: 11px;
+    color: var(--wine);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Quick Filter Pills */
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav-pill {
+    background: rgba(255, 253, 251, 0.85);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .nav-pill:hover {
+    border-color: var(--burgundy);
+    color: var(--burgundy);
+    background: #FFFDFB;
+  }
+
+  .nav-pill.active {
+    background: var(--burgundy);
+    color: #FFFDFB;
+    border-color: var(--burgundy);
+    box-shadow: 0 4px 12px rgba(110, 23, 52, 0.24);
+  }
+
+  /* Layout Switcher */
+  .mode-switch {
+    display: inline-flex;
+    background: var(--champagne-mid);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border-gold);
+  }
+
+  .mode-opt {
+    border: none;
+    background: transparent;
+    color: var(--espresso);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-opt.active {
+    background: var(--espresso);
+    color: var(--champagne-mid);
+    box-shadow: 0 2px 8px rgba(42, 16, 24, 0.25);
+  }
+
+  /* ASYMMETRICAL SPLIT SHELL:
+     1. Far-Left Frozen Burgundy Dossier Rail (340px / ~25%)
+     2. Right Scrollable Workspace (1fr) */
+  .workspace-shell {
+    position: relative;
+    z-index: 2;
+    max-width: 1460px;
+    margin: 22px auto 60px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* FAR-LEFT FROZEN BURGUNDY DOSSIER RAIL */
+  .dossier-rail {
+    position: sticky;
+    top: 76px;
+    background: linear-gradient(168deg, var(--espresso) 0%, #3E1220 48%, var(--burgundy) 100%);
+    color: var(--champagne-bg);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    border: 1px solid rgba(198, 161, 91, 0.45);
+    box-shadow: 0 24px 50px -16px rgba(42, 16, 24, 0.44);
+  }
+
+  .portrait-shell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 4.2;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid rgba(198, 161, 91, 0.65);
+    background: #1C0A10;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), 0 0 28px rgba(198, 161, 91, 0.18);
+  }
+
+  .portrait-shell video,
+  .portrait-shell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .portrait-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background: rgba(42, 16, 24, 0.84);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(198, 161, 91, 0.45);
+    color: var(--champagne-mid);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ADE80;
+    box-shadow: 0 0 8px #4ADE80;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .dossier-name {
+    margin-top: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFFDFB;
+    line-height: 1.18;
+  }
+
+  .dossier-role {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .dossier-meta {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .meta-tag {
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(242, 228, 208, 0.2);
+    color: var(--champagne-mid);
+  }
+
+  .dossier-actions {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), #D8B774);
+    color: var(--espresso);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(198, 161, 91, 0.36);
+  }
+
+  .btn-ghost-light {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFDFB;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid rgba(242, 228, 208, 0.28);
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .btn-ghost-light:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  /* "How I'm Wired" Operating Manual inside Dossier */
+  .wired-box {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(242, 228, 208, 0.18);
+  }
+
+  .wired-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+
+  .wired-header span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .wired-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .wired-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(242, 228, 208, 0.18);
+    color: var(--champagne-mid);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+
+  .wired-pill:hover {
+    border-color: var(--gold);
+    background: rgba(198, 161, 91, 0.14);
+  }
+
+  .wired-pill.active {
+    background: var(--champagne-mid);
+    color: var(--espresso);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .wired-readout {
+    margin-top: 9px;
+    background: rgba(22, 8, 12, 0.55);
+    border: 1px solid rgba(198, 161, 91, 0.3);
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 12px;
+    line-height: 1.52;
+    color: #F7ECE0;
+  }
+
+  .wired-readout strong {
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  /* RIGHT SCROLLABLE WORKSPACE */
+  .bento-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .filter-status-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--ivory-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-size: 12.5px;
+    color: var(--espresso);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .filter-status-bar.visible {
+    display: flex;
+  }
+
+  /* TOP ROW OF RIGHT WORKSPACE:
+     Left/Center: Executive Thesis
+     Far Right: Wheel of Surprises */
+  .top-bento-row {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .bento-card {
+    background: var(--ivory-card);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .bento-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .bento-card.champagne-tint {
+    background: linear-gradient(145deg, #FFFDFB 0%, #F8EFE2 100%);
+    border-color: var(--border-gold);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--burgundy);
+    background: rgba(110, 23, 52, 0.07);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .helper-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--wine);
+    background: rgba(198, 161, 91, 0.16);
+    border: 1px solid rgba(198, 161, 91, 0.42);
+    padding: 5px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .hero-headline {
+    font-size: clamp(24px, 2.5vw, 33px);
+    line-height: 1.18;
+    color: var(--espresso);
+    margin-bottom: 12px;
+  }
+
+  .hero-headline span {
+    color: var(--burgundy);
+    font-style: italic;
+  }
+
+  .hero-lead {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-tile {
+    background: #FFFDFB;
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .kpi-tile:hover {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--burgundy);
+    line-height: 1.1;
+  }
+
+  .kpi-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* ROTATING WHEEL OF SURPRISES (Far Right of Top Row) */
+  .wheel-card {
+    background: linear-gradient(160deg, var(--burgundy) 0%, var(--espresso) 100%);
+    color: var(--champagne-bg);
+    border-radius: var(--radius-xl);
+    padding: 20px;
+    border: 1px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .wheel-stage {
+    position: relative;
+    width: 192px;
+    height: 192px;
+    margin: 4px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-pointer {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  }
+
+  .wheel-svg-wrap {
+    width: 184px;
+    height: 184px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 3.2s cubic-bezier(0.15, 0.88, 0.22, 1);
+  }
+
+  .wheel-center-cap {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFF8EE 0%, var(--gold) 100%);
+    border: 2px solid var(--espresso);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--espresso);
+    font-weight: 800;
+    pointer-events: none;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .roulette-result {
+    background: rgba(255, 253, 251, 0.1);
+    border: 1px solid rgba(198, 161, 91, 0.4);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .roulette-metric {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.15;
+  }
+
+  .roulette-desc {
+    font-size: 11.5px;
+    color: #F7ECE0;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  /* FULL-WIDTH LIVE IMPACT SIMULATOR (Directly beneath Top Row) */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .section-head h2 {
+    font-size: 22px;
+    color: var(--espresso);
+  }
+
+  .section-head p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .slider-group {
+    margin-bottom: 14px;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 6px;
+  }
+
+  .slider-label span {
+    color: var(--burgundy);
+    background: var(--champagne-mid);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--champagne-mid);
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(42, 16, 24, 0.3);
+  }
+
+  .roi-outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .roi-box {
+    background: var(--champagne-bg);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 13px;
+  }
+
+  .roi-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--burgundy);
+  }
+
+  .roi-box .cap {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* 9 CASE STUDIES & CONNECTED FLOWCHART BLUEPRINT INSPECTOR */
+  .cs-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .cs-tab {
+    background: var(--champagne-bg);
+    border: 1px solid var(--border-hairline);
+    color: var(--espresso);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 9px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+
+  .cs-tab:hover {
+    border-color: var(--burgundy);
+    background: #FFFDFB;
+  }
+
+  .cs-tab.active {
+    background: var(--burgundy);
+    color: #FFFDFB;
+    border-color: var(--burgundy);
+    box-shadow: 0 4px 12px rgba(110, 23, 52, 0.22);
+  }
+
+  .cs-summary-banner {
+    background: linear-gradient(135deg, #FBF4EA 0%, #F4E6D4 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .cs-summary-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .cs-summary-header h3 {
+    font-size: 19px;
+    color: var(--espresso);
+  }
+
+  .cs-outcome-pill {
+    background: var(--burgundy);
+    color: #FFFDFB;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .pipeline-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .pipe-node {
+    position: relative;
+    background: #FFFDFB;
+    border: 1.5px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 13px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+
+  .pipe-node:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 15px;
+    z-index: 3;
+  }
+
+  .pipe-node:hover {
+    border-color: var(--rose-gold);
+    transform: translateY(-2px);
+  }
+
+  .pipe-node.active {
+    border-color: var(--burgundy);
+    background: linear-gradient(180deg, #FFFDFB 0%, #F9EFE3 100%);
+    box-shadow: 0 8px 20px rgba(110, 23, 52, 0.14);
+  }
+
+  .pipe-step {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wine);
+  }
+
+  .pipe-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-top: 3px;
+  }
+
+  .blueprint-detail {
+    background: var(--champagne-bg);
+    border-left: 4px solid var(--burgundy);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .blueprint-detail h4 {
+    font-size: 15px;
+    color: var(--espresso);
+    margin-bottom: 5px;
+  }
+
+  .blueprint-detail p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .soft-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #FFFDFB;
+    border: 1px solid var(--border-gold);
+    color: var(--burgundy);
+  }
+
+  /* 9-ROLE CAPABILITY EXPLORER */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .role-btn {
+    background: #FFFDFB;
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--espresso);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+
+  .role-btn:hover {
+    border-color: var(--burgundy);
+    background: var(--champagne-bg);
+  }
+
+  .role-btn.active {
+    background: var(--espresso);
+    color: var(--champagne-mid);
+    border-color: var(--gold);
+  }
+
+  .role-panel {
+    background: linear-gradient(145deg, #FFFDFB 0%, #FAF2E6 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .role-panel-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .role-panel h3 {
+    font-size: 20px;
+    color: var(--burgundy);
+  }
+
+  .role-metric-badge {
+    background: var(--burgundy);
+    color: #FFFDFB;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .role-bullets {
+    margin: 12px 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--text-main);
+  }
+
+  .role-bullets li {
+    margin-bottom: 6px;
+  }
+
+  /* TECH STACK & BEYOND THE SPREADSHEETS */
+  .dual-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .search-bar {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-gold);
+    background: var(--champagne-bg);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--espresso);
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .search-bar:focus {
+    border-color: var(--burgundy);
+    background: #FFFDFB;
+  }
+
+  .stack-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .stack-chip {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #FFFDFB;
+    border: 1px solid var(--border-hairline);
+    color: var(--espresso);
+  }
+
+  .stack-chip.highlight {
+    background: rgba(110, 23, 52, 0.08);
+    border-color: rgba(110, 23, 52, 0.25);
+    color: var(--burgundy);
+  }
+
+  .hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .hobby-item {
+    background: var(--champagne-bg);
+    border: 1px solid var(--border-hairline);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .hobby-item strong {
+    display: block;
+    font-size: 13px;
+    color: var(--burgundy);
+    margin-bottom: 3px;
+  }
+
+  .hobby-item span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    display: block;
+  }
+
+  /* SLIDE DECK PRESENTATION MODE */
+  body.slide-mode .bento-section {
+    display: none !important;
+  }
+
+  body.slide-mode .bento-section.slide-active {
+    display: block !important;
+    animation: slideFade 0.35s ease;
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-controls {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--espresso);
+    color: var(--champagne-mid);
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--gold);
+  }
+
+  body.slide-mode .slide-controls {
+    display: flex;
+  }
+
+  /* MODAL FOR RESUME / BRIEF */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 16, 24, 0.65);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 60;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #FFFDFB;
+    border: 1.5px solid var(--gold);
+    border-radius: 22px;
+    max-width: 640px;
+    width: 100%;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  /* RESPONSIVE ADAPTATION */
+  @media (max-width: 1120px) {
+    .workspace-shell {
+      grid-template-columns: 1fr;
+    }
+    .dossier-rail {
+      position: static;
+    }
+    .top-bento-row,
+    .roi-grid,
+    .dual-bottom-grid {
+      grid-template-columns: 1fr;
+    }
+    .cs-tabs,
+    .role-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pipeline-flow {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pipe-node::after {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cs-tabs,
+    .role-grid,
+    .pipeline-flow,
+    .hobby-grid,
+    .kpi-strip,
+    .roi-outputs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Command Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-stamp">
+        <div class="brand-monogram">HA</div>
+        <div class="brand-text">
+          <strong>Hellen Onyinye Anoliefo</strong>
+          <span>Executive Operations Architect &amp; Systems Builder</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Workspace Section Filter">
+        <button class="nav-pill active" data-filter="all" onclick="filterBento('all', this)">All Bento View</button>
+        <button class="nav-pill" data-filter="roi" onclick="filterBento('roi', this)">📊 ROI Simulator</button>
+        <button class="nav-pill" data-filter="blueprints" onclick="filterBento('blueprints', this)">📂 Case Studies (All 9)</button>
+        <button class="nav-pill" data-filter="roles" onclick="filterBento('roles', this)">🎯 9-Role Explorer</button>
+        <button class="nav-pill" data-filter="stack" onclick="filterBento('stack', this)">🧰 Tech &amp; Beyond</button>
+      </nav>
+
+      <div class="mode-switch" role="group" aria-label="View Mode">
+        <button class="mode-opt active" id="btnBentoMode" onclick="setViewMode('bento')">🗂️ Bento Grid</button>
+        <button class="mode-opt" id="btnSlideMode" onclick="setViewMode('slide')">📽️ Slide Deck</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell: Far-Left Frozen Dossier + Right Scrollable Bento Workspace -->
+  <main class="workspace-shell">
+
+    <!-- 1. FAR-LEFT FROZEN BURGUNDY DOSSIER RAIL -->
+    <aside class="dossier-rail shimmer-surface" aria-label="Executive Identity Dossier">
+      <div class="portrait-shell">
+        <video id="avatarVideo" src="./intro.mp4" autoplay loop muted playsinline onloadeddata="handleVideoReady()" onerror="handleVideoError()"></video>
+        <img id="avatarImg" src="./avatar.png" alt="Hellen Onyinye Anoliefo Portrait" style="display:none;" onload="handlePhotoReady()" onerror="handlePhotoError()" />
+        <!-- Built-in SVG Fallback Portrait -->
+        <svg id="avatarFallbackSvg" viewBox="0 0 320 340" style="display:none; width:100%; height:100%;" aria-label="Executive Illustrated Portrait">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3E1220"/>
+              <stop offset="100%" stop-color="#1C0A10"/>
+            </linearGradient>
+            <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8F2948"/>
+              <stop offset="100%" stop-color="#6E1734"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="340" fill="url(#bgGrad)"/>
+          <circle cx="160" cy="145" r="95" fill="rgba(198,161,91,0.12)"/>
+          <path d="M72 340 C78 258, 242 258, 248 340 Z" fill="url(#suitGrad)" stroke="#C6A15B" stroke-width="2"/>
+          <path d="M132 268 L160 315 L188 268 Z" fill="#F2E4D0"/>
+          <rect x="144" y="218" width="32" height="54" rx="14" fill="#6E4230"/>
+          <ellipse cx="160" cy="164" rx="52" ry="62" fill="#7A4936"/>
+          <path d="M106 155 C102 92, 218 92, 214 155 C212 115, 108 115, 106 155 Z" fill="#1A0D10"/>
+          <circle cx="141" cy="160" r="5" fill="#1A0D10"/>
+          <circle cx="179" cy="160" r="5" fill="#1A0D10"/>
+          <path d="M142 188 Q160 202 178 188" fill="none" stroke="#F2E4D0" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div class="portrait-badge">
+          <span><i class="status-dot"></i><span id="mediaStatusBadge">Live Motion • intro.mp4</span></span>
+          <span style="color:var(--gold);">Nairobi • Global</span>
+        </div>
+      </div>
+
+      <h1 class="dossier-name serif">Hellen Onyinye Anoliefo</h1>
+      <p class="dossier-role">Executive Operations Architect • AI &amp; Automation Systems Builder</p>
+
+      <div class="dossier-actions">
+        <a class="btn-gold" href="mailto:hellenanoliefo@gmail.com">✉️ Email Hellen</a>
+        <button class="btn-ghost-light" onclick="openBriefModal()">📄 Executive Brief</button>
+      </div>
+
+      <!-- Interactive "How I'm Wired" Operating Manual -->
+      <div class="wired-box">
+        <div class="wired-header">
+          <span>How I'm Wired (Click Trait)</span>
+          <span style="font-size:10px; opacity:0.85;">Operating Manual</span>
+        </div>
+        <div class="wired-pills">
+          <button class="wired-pill active" onclick="selectWired(0, this)">⚡ Calm in Chaos</button>
+          <button class="wired-pill" onclick="selectWired(1, this)">🧶 Pattern-First</button>
+          <button class="wired-pill" onclick="selectWired(2, this)">💛 High-Empathy</button>
+          <button class="wired-pill" onclick="selectWired(3, this)">💃🏾 Momentum</button>
+        </div>
+        <div class="wired-readout" id="wiredReadout">
+          <strong>Calm in High-Stakes Chaos</strong>
+          Years of live event logistics and multi-director coordination trained me to stay composed when five deadlines collide—turning urgent escalations into structured 30-minute action plans.
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SCROLLABLE BENTO WORKSPACE -->
+    <div class="bento-canvas">
+
+      <!-- Active Filter Banner -->
+      <div class="filter-status-bar" id="filterStatusBar">
+        <span>Showing focused view: <strong id="filterLabelName">All Bento View</strong></span>
+        <button class="nav-pill active" onclick="filterBento('all', document.querySelector('.nav-pill'))">Show Full Dashboard</button>
+      </div>
+
+      <!-- TOP ROW: 2. EXECUTIVE THESIS (Center) + 3. WHEEL OF SURPRISES (Far Right) -->
+      <section class="top-bento-row bento-section slide-active" data-section="hero" data-slide-title="01 / Executive Thesis & Wheel of Surprises">
+        <!-- Center: Executive Thesis -->
+        <div class="bento-card champagne-tint shimmer-surface">
+          <div class="eyebrow">Executive Operations Architecture</div>
+          <h2 class="hero-headline serif">
+            I engineer <span>self-running operational ecosystems</span> that scale leadership capacity.
+          </h2>
+          <p class="hero-lead">
+            I partner with Founders, VPs, and Operating Directors across distributed teams to replace manual operational bottlenecks with Google Apps Script &amp; AI automations, 12+ point telemetry dashboards, and watertight SOP governance—freeing leaders to focus on strategy while execution runs like clockwork.
+          </p>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-val">67%–75%</div>
+              <div class="kpi-lbl">V.I.P. Audit Time Cut (6h → 1.5h)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">800+</div>
+              <div class="kpi-lbl">Global Accounts Governed</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">$1.2M+</div>
+              <div class="kpi-lbl">Multi-Currency Volume Reconciled</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">2,000+</div>
+              <div class="kpi-lbl">LLM &amp; AI Prompts Evaluated</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Far Right: Rotating Wheel of Surprises -->
+        <div class="wheel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold);">🎡 Wheel of Surprises</span>
+            <span style="font-size:10.5px; color:var(--champagne-mid); opacity:0.85;">Click wheel to spin</span>
+          </div>
+
+          <div class="wheel-stage">
+            <!-- Top Gold Pointer -->
+            <svg class="wheel-pointer" width="24" height="24" viewBox="0 0 24 24">
+              <polygon points="12,22 2,4 22,4" fill="#C6A15B" stroke="#2A1018" stroke-width="2"/>
+            </svg>
+
+            <div class="wheel-svg-wrap" id="prizeWheel" onclick="spinWheel()" title="Click to spin the Wheel of Surprises">
+              <svg viewBox="0 0 200 200" width="184" height="184">
+                <!-- 8 Slices Alternating Burgundy, Wine, Champagne, Rose Gold -->
+                <g transform="translate(100,100)">
+                  <path d="M0,0 L0,-100 A100,100 0 0,1 70.7,-70.7 Z" fill="#6E1734" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L70.7,-70.7 A100,100 0 0,1 100,0 Z" fill="#F2E4D0" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L100,0 A100,100 0 0,1 70.7,70.7 Z" fill="#8F2948" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L70.7,70.7 A100,100 0 0,1 0,100 Z" fill="#B9857C" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L0,100 A100,100 0 0,1 -70.7,70.7 Z" fill="#3E1220" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L-70.7,70.7 A100,100 0 0,1 -100,0 Z" fill="#F2E4D0" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L-100,0 A100,100 0 0,1 -70.7,-70.7 Z" fill="#6E1734" stroke="#C6A15B" stroke-width="1"/>
+                  <path d="M0,0 L-70.7,-70.7 A100,100 0 0,1 0,-100 Z" fill="#C6A15B" stroke="#2A1018" stroke-width="1"/>
+
+                  <!-- Slice Labels -->
+                  <text x="24" y="-58" fill="#FFFDFB" font-size="8.5" font-weight="700" transform="rotate(22.5, 24, -58)">V.I.P. AI</text>
+                  <text x="58" y="-22" fill="#2A1018" font-size="8.5" font-weight="800" transform="rotate(67.5, 58, -22)">12+ PTS</text>
+                  <text x="56" y="28" fill="#FFFDFB" font-size="8.5" font-weight="700" transform="rotate(112.5, 56, 28)">OAC 35%</text>
+                  <text x="20" y="62" fill="#2A1018" font-size="8.5" font-weight="800" transform="rotate(157.5, 20, 62)">300+ VIP</text>
+                  <text x="-28" y="60" fill="#FFFDFB" font-size="8.5" font-weight="700" transform="rotate(-157.5, -28, 60)">TRUSTYOU</text>
+                  <text x="-62" y="24" fill="#2A1018" font-size="8.5" font-weight="800" transform="rotate(-112.5, -62, 24)">122% B2B</text>
+                  <text x="-60" y="-26" fill="#FFFDFB" font-size="8.5" font-weight="700" transform="rotate(-67.5, -60, -26)">PEER EDU</text>
+                  <text x="-25" y="-60" fill="#2A1018" font-size="8.5" font-weight="800" transform="rotate(-22.5, -25, -60)">2K LLMS</text>
+                </g>
+              </svg>
+            </div>
+            <div class="wheel-center-cap">✦</div>
+          </div>
+
+          <div class="roulette-result">
+            <div class="roulette-metric" id="wheelMetric">67%–75% Time Saved</div>
+            <div class="roulette-desc" id="wheelDesc">Automated V.I.P. Audit Engine cut daily coaching &amp; quality reviews from 6 hrs to 1.5 hrs.</div>
+          </div>
+
+          <button class="btn-gold" style="width:100%;" onclick="spinWheel()">Spin the Wheel ✨</button>
+        </div>
+      </section>
+
+      <!-- 4. FULL-WIDTH LIVE IMPACT SIMULATOR (Directly Beneath Executive Thesis & Wheel) -->
+      <section class="bento-card bento-section" data-section="roi" data-slide-title="02 / Live Operational ROI & Time-Saved Simulator">
+        <div class="section-head">
+          <div>
+            <span class="helper-cue">🎚️ Drag the sliders below to model efficiency gains on your team</span>
+            <h2 class="serif">Live Operational ROI &amp; Time-Saved Simulator</h2>
+          </div>
+          <p>Benchmarked on Hellen's Google Apps Script + Gemini V.I.P. Audit &amp; OAC automation systems.</p>
+        </div>
+
+        <div class="roi-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="auditVolume">Monthly Audits / Workflows</label>
+                <span id="auditVolumeVal">350 / mo</span>
+              </div>
+              <input type="range" id="auditVolume" min="50" max="800" step="25" value="350" oninput="updateRoi()" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-label">
+                <label for="hourlyRate">Blended Ops Cost ($ / hr)</label>
+                <span id="hourlyRateVal">$45 / hr</span>
+              </div>
+              <input type="range" id="hourlyRate" min="20" max="120" step="5" value="45" oninput="updateRoi()" />
+            </div>
+          </div>
+
+          <div class="roi-outputs">
+            <div class="roi-box">
+              <div class="num" id="hoursSavedOut">175 hrs</div>
+              <div class="cap">Monthly Hours Reclaimed</div>
+            </div>
+            <div class="roi-box">
+              <div class="num" id="annualSavingsOut">$94,500</div>
+              <div class="cap">Annualized Value Unlocked</div>
+            </div>
+            <div class="roi-box">
+              <div class="num" id="tatGainOut">71% Faster</div>
+              <div class="cap">Cycle-Time Compression</div>
+            </div>
+            <div class="roi-box">
+              <div class="num">48-Hr SLA</div>
+              <div class="cap">100% Governance Compliance</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px; padding:12px 16px; background:linear-gradient(135deg, #FBF4EA 0%, #F4E6D4 100%); border:1px solid var(--border-gold); border-radius:14px; font-size:12.5px; color:var(--espresso); line-height:1.5;">
+          <strong style="color:var(--burgundy);">Executive Takeaway:</strong> These figures translate operational automation directly into P&amp;L efficiency—proving how your team can absorb 2x–3x more workflow volume, accelerate coaching &amp; client readiness by <strong>71%</strong>, and unlock six-figure annual capacity <em>without adding payroll</em>.
+        </div>
+      </section>
+
+      <!-- 5. FLAGSHIP CASE STUDIES & SYSTEM BLUEPRINTS (All 9 Tracks) -->
+      <section class="bento-card bento-section" data-section="blueprints" data-slide-title="03 / Flagship Case Studies & System Blueprints (All 9)">
+        <div class="section-head">
+          <div>
+            <span class="helper-cue">👆 Step 1: Select any of the 9 Case Studies • Step 2: Click pipeline nodes to inspect</span>
+            <h2 class="serif">Flagship Case Studies &amp; System Blueprints</h2>
+          </div>
+          <p>End-to-end architectural case studies spanning all 9 operational domains.</p>
+        </div>
+
+        <div class="cs-tabs" id="caseStudyTabs"></div>
+
+        <div class="cs-summary-banner">
+          <div class="cs-summary-header">
+            <h3 class="serif" id="csTitle">01. Multi-Director Governance &amp; 500-Audit Cadence</h3>
+            <span class="cs-outcome-pill" id="csOutcome">30%–40% Backlog Reduction</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted);" id="csContext"></p>
+        </div>
+
+        <div class="pipeline-flow" id="pipelineNodes"></div>
+
+        <div class="blueprint-detail">
+          <h4 id="nodeDetailTitle">Node Deep-Dive</h4>
+          <p id="nodeDetailBody"></p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div class="tag-row" id="nodeDetailTags"></div>
+            <button class="nav-pill active" id="jumpToRoleBtn" onclick="jumpToMatchingRole()">Inspect Matching Role Track →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ROLE-FAMILY CAPABILITY EXPLORER (All 9 Tracks) -->
+      <section class="bento-card bento-section" data-section="roles" data-slide-title="04 / 9-Role Capability Explorer">
+        <div class="section-head">
+          <div>
+            <span class="helper-cue">🎯 Click any role track to inspect scope, metrics &amp; domain proof</span>
+            <h2 class="serif">Role-Family Capability Explorer</h2>
+          </div>
+          <p>Switch across all 9 leadership, systems, revenue, and evaluation specialties.</p>
+        </div>
+
+        <div class="role-grid" id="roleButtonsGrid"></div>
+
+        <div class="role-panel">
+          <div class="role-panel-top">
+            <h3 class="serif" id="roleTitle">Operations &amp; Chief of Staff</h3>
+            <span class="role-metric-badge" id="roleMetric">6–9 Operating Directors • 30–40% Faster Execution</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-muted);" id="roleSummary"></p>
+          <ul class="role-bullets" id="roleBullets"></ul>
+          <div class="tag-row" id="roleTools"></div>
+        </div>
+      </section>
+
+      <!-- 7. TECH STACK & BEYOND THE SPREADSHEETS -->
+      <section class="dual-bottom-grid bento-section" data-section="stack" data-slide-title="05 / Tech Stack & Beyond the Spreadsheets">
+        <!-- Tech Stack Search -->
+        <div class="bento-card">
+          <span class="helper-cue">🔍 Type to filter Google Workspace, Microsoft 365 &amp; AI tools</span>
+          <h2 class="serif" style="font-size:21px; margin-bottom:10px;">Tech &amp; Micro-Skills Matrix</h2>
+          <input type="text" class="search-bar" id="techSearchInput" placeholder="Search Apps Script, TrustYou, Gemini, Power BI, Opera PMS, Asana..." oninput="filterTechStack()" />
+          <div class="stack-cloud" id="techCloud"></div>
+        </div>
+
+        <!-- Beyond the Spreadsheets -->
+        <div class="bento-card champagne-tint">
+          <span class="eyebrow">Human Behind the Systems</span>
+          <h2 class="serif" style="font-size:21px; margin-bottom:10px;">Beyond the Spreadsheets</h2>
+          <div class="hobby-grid">
+            <div class="hobby-item">
+              <strong>🧶 Crocheting</strong>
+              <span>Pattern precision &amp; tension discipline—training my eye to catch formula &amp; logic errors early.</span>
+            </div>
+            <div class="hobby-item">
+              <strong>🧁 Baking &amp; Cooking</strong>
+              <span>Exact ratios, mise-en-place prep, and staying poised when serving high-volume rooms.</span>
+            </div>
+            <div class="hobby-item">
+              <strong>📿 Intricate Beadwork</strong>
+              <span>Micro-level patience and modular design thinking translated into clean data schemas.</span>
+            </div>
+            <div class="hobby-item">
+              <strong>💛 Community &amp; Dancing</strong>
+              <span>Youth mentorship in Nairobi + rhythm &amp; energy that keep distributed teams connected.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE DECK NAVIGATION BAR (Visible in Slide Deck Mode) -->
+      <div class="slide-controls" id="slideControls">
+        <button class="btn-ghost-light" onclick="changeSlide(-1)">← Previous Slide</button>
+        <div style="text-align:center;">
+          <div style="font-size:11px; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Presentation Mode</div>
+          <div style="font-size:13.5px; font-weight:700;" id="slideIndicatorText">01 / Executive Thesis &amp; Wheel of Surprises</div>
+        </div>
+        <button class="btn-gold" onclick="changeSlide(1)">Next Slide →</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- EXECUTIVE BRIEF MODAL -->
+  <div class="modal-backdrop" id="briefModal" onclick="if(event.target===this) closeBriefModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="eyebrow" style="margin:0;">Executive Summary Dossier</span>
+        <button class="nav-pill" onclick="closeBriefModal()">✕ Close</button>
+      </div>
+      <h2 class="serif" style="font-size:24px; color:var(--espresso); margin-bottom:8px;">Hellen Onyinye Anoliefo</h2>
+      <p style="font-size:13px; color:var(--wine); font-weight:700; margin-bottom:14px;">Executive Operations Architect • AI &amp; Automation Systems Builder • Nairobi (Global Remote)</p>
+      <p style="font-size:13.5px; color:var(--text-main); margin-bottom:12px;">
+        Operations &amp; Systems Architect with 7+ years scaling multi-director governance, AI-assisted quality audit pipelines, and cross-border executive programs across 800+ accounts.
+      </p>
+      <ul style="padding-left:18px; font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+        <li style="margin-bottom:6px;"><strong>V.I.P. Audit &amp; 12+ Point Coaching Engine:</strong> Built automated Apps Script + Custom GPT workflows evaluating Validate (1.1–1.3), Invest (2.1–2.3), and Plan (3.1–3.3) criteria with automated coaching best practices—cutting audit cycles by 67%–75%.</li>
+        <li style="margin-bottom:6px;"><strong>OAC Readiness &amp; Multi-Director Ops:</strong> Compressed post-training Operations Alignment Call readiness TAT by 35% (14 → 9 days) across 80+ stakeholders and 6–9 Operating Directors.</li>
+        <li style="margin-bottom:6px;"><strong>Hospitality Forecasting, Peer Training &amp; Revenue:</strong> Leveraged TrustYou for hotel demand forecasting, authored peer training materials, reconciled $1.2M+, and closed B2B corporate deals at 122% of target.</li>
+      </ul>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-gold" href="mailto:hellenanoliefo@gmail.com">✉️ Contact Hellen Directly</a>
+        <button class="nav-pill" onclick="window.print()">🖨️ Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* 1. HOW I'M WIRED OPERATING MANUAL DATA */
+  const wiredTraits = [
+    {
+      title: "Calm in High-Stakes Chaos",
+      text: "Years of live event logistics and multi-director coordination trained me to stay composed when five deadlines collide—turning urgent escalations into structured 30-minute action plans."
+    },
+    {
+      title: "Pattern-First Systems Brain",
+      text: "From crocheting and beadwork to 12+ point telemetry dashboards, I naturally spot broken formulas, logic bottlenecks, and compliance gaps before they impact leadership."
+    },
+    {
+      title: "High-Empathy Leadership Anchor",
+      text: "Grounded in peer training and youth mentorship in Nairobi, my coaching and stakeholder alignment blend warmth with crystal-clear accountability."
+    },
+    {
+      title: "Rhythm & Execution Momentum",
+      text: "I replace dry bureaucracy with energetic operating rhythms—keeping distributed teams across Kenya, the US, UK, India, and the Philippines moving in sync."
+    }
+  ];
+
+  function selectWired(idx, btn) {
+    document.querySelectorAll('.wired-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const readout = document.getElementById('wiredReadout');
+    readout.innerHTML = `<strong>${wiredTraits[idx].title}</strong>${wiredTraits[idx].text}`;
+  }
+
+  /* 2. ROTATING WHEEL OF SURPRISES */
+  const wheelSlices = [
+    { metric: "67%–75% Time Saved", desc: "Automated V.I.P. Audit Engine (Validate, Invest, Plan 1.1–3.3) + coaching best practices cut daily work from 6 hrs to 1.5 hrs." },
+    { metric: "12+ Point Hub Dashboard", desc: "Unified 12+ telemetry indicators into a single Hub Executive dashboard to drive targeted coaching procedures." },
+    { metric: "35% Faster OAC Pipeline", desc: "Automated Ops Alignment Call readiness tracking for newly trained EAs pre-client matching (14 days down to 9 days)." },
+    { metric: "300+ Summit Guests", desc: "Architected Ascend 5.0 & 6.0 leadership summits, 250-person cluster events, and +40% engagement teaser campaigns." },
+    { metric: "TrustYou Forecasting", desc: "Used TrustYou sentiment & guest data forecasting in Guest Relations to anticipate occupancy trends and elevate VIP scores." },
+    { metric: "122% B2B Quota ($48.2K+)", desc: "Closed corporate hospitality partnerships above target while reconciling $1.2M+ in multi-currency volume at 100% accuracy." },
+    { metric: "Peer Training Architect", desc: "Designed original hospitality training manuals and led peer-to-peer onboarding workshops that standardized service excellence." },
+    { metric: "2,000+ LLM Evaluations", desc: "Benchmarked AI hallucination rates, schema adherence, and prompt quality on OneForma while sustaining 90%+ mastery." }
+  ];
+
+  let currentWheelDeg = 0;
+  function spinWheel() {
+    const wheelEl = document.getElementById('prizeWheel');
+    const sliceIndex = Math.floor(Math.random() * wheelSlices.length);
+    const sliceAngle = 360 / wheelSlices.length;
+    const targetOffset = 360 - (sliceIndex * sliceAngle + sliceAngle / 2);
+    currentWheelDeg += 1080 + targetOffset - (currentWheelDeg % 360);
+    wheelEl.style.transform = `rotate(${currentWheelDeg}deg)`;
+
+    setTimeout(() => {
+      document.getElementById('wheelMetric').textContent = wheelSlices[sliceIndex].metric;
+      document.getElementById('wheelDesc').textContent = wheelSlices[sliceIndex].desc;
+    }, 3200);
+  }
+
+  /* 3. LIVE IMPACT SIMULATOR */
+  function updateRoi() {
+    const vol = parseInt(document.getElementById('auditVolume').value, 10);
+    const rate = parseInt(document.getElementById('hourlyRate').value, 10);
+    document.getElementById('auditVolumeVal').textContent = `${vol} / mo`;
+    document.getElementById('hourlyRateVal').textContent = `$${rate} / hr`;
+
+    const manualHrs = Math.round(vol * 0.7);
+    const autoHrs = Math.round(manualHrs * 0.29);
+    const savedHrs = manualHrs - autoHrs;
+    const annualUsd = savedHrs * rate * 12;
+
+    document.getElementById('hoursSavedOut').textContent = `${savedHrs.toLocaleString()} hrs`;
+    document.getElementById('annualSavingsOut').textContent = `$${annualUsd.toLocaleString()}`;
+    document.getElementById('tatGainOut').textContent = `71% Faster`;
+  }
+
+  /* 4. ALL 9 FLAGSHIP CASE STUDIES & SYSTEM BLUEPRINTS */
+  const caseStudies = [
+    {
+      id: 0,
+      tab: "01. Multi-Director Ops",
+      title: "01. Multi-Director Governance & 500-Audit Cadence",
+      outcome: "30%–40% Backlog Reduction",
+      context: "Aligned 6–9 Operating Directors and VP/SVP leadership rhythms across distributed hubs with 30-minute post-meeting action distribution and 10+ standardized SOPs.",
+      roleIndex: 0,
+      nodes: [
+        { step: "01 • Bottleneck", title: "Fragmented Director Rhythms", detail: "6–9 Operating Directors operated on disparate trackers, causing duplicate follow-ups and delayed visibility on 500+ monthly quality audits.", tags: ["Multi-Director Alignment", "Governance Gap"] },
+        { step: "02 • Architecture", title: "Unified Command Cadence", detail: "Built a single executive operating rhythm with pre-read briefs, live decision logs, and 10+ modular SOP playbooks across regional leads.", tags: ["10+ SOPs", "Executive Rhythm"] },
+        { step: "03 • Controls", title: "30-Minute Action SLA", detail: "Enforced a strict 30-minute post-meeting action distribution protocol with automated Asana & Google Workspace ownership tagging.", tags: ["30-Min SLA", "Asana Certified"] },
+        { step: "04 • Outcome", title: "30%–40% Backlog Drop", detail: "Compressed cross-team action backlogs by 30%–40% while maintaining 100% visibility across 500+ monthly operational audits.", tags: ["30%–40% Faster", "500+ Audits"] }
+      ]
+    },
+    {
+      id: 1,
+      tab: "02. V.I.P. AI Audit Engine",
+      title: "02. Automated V.I.P. Audit Engine & 12+ Point Coaching Hub",
+      outcome: "67%–75% Time Saved (6h → 1.5h)",
+      context: "Engineered a Google Apps Script + Custom GPT system that consolidated 12+ telemetry data points into one Hub Executive Coaching Dashboard and automated the full V.I.P. audit rubric with post-audit coaching best practices.",
+      roleIndex: 1,
+      nodes: [
+        { step: "01 • Bottleneck", title: "6-Hour Manual Audit Load", detail: "Evaluating coaching calls across 12+ fragmented data sources manually consumed 6+ hours daily and delayed actionable feedback.", tags: ["6-Hr Bottleneck", "12+ Data Sources"] },
+        { step: "02 • Architecture", title: "12+ Point Hub Dashboard", detail: "Built a unified Hub Executive dashboard extracting 12+ performance, wellness, and learning telemetry points into a single coaching command view.", tags: ["12+ Telemetry Points", "Google Apps Script"] },
+        { step: "03 • V.I.P. Rubric", title: "Validate • Invest • Plan (1.1–3.3)", detail: "Automated scoring across V (1.1 Performance & Feedback, 1.2 Well-being & Accessibility, 1.3 Coaching Behavior), I (2.1 Skill Gaps, 2.2 Application of Learning, 2.3 Inquiry Techniques), and P (3.1 Goal Strategy, 3.2 Progress Monitoring, 3.3 Documentation Compliance)—generating tailored coaching best practices after every audit.", tags: ["V.I.P. 1.1–3.3", "Auto Best Practices", "Custom GPTs"] },
+        { step: "04 • Outcome", title: "67%–75% Time Reclaimed", detail: "Slashed daily audit execution from 6 hours down to 1.5 hours while elevating coaching consistency and 48-hour SLA adherence.", tags: ["67%–75% Faster", "48-Hr SLA"] }
+      ]
+    },
+    {
+      id: 2,
+      tab: "03. OAC Readiness TPM",
+      title: "03. Automated Ops Alignment Call (OAC) Readiness Pipeline",
+      outcome: "35% Faster TAT (14d → 9d)",
+      context: "Redesigned the post-training Ops Alignment Call (OAC) readiness evaluation pipeline for newly trained EAs prior to client matching across 80+ stakeholders.",
+      roleIndex: 2,
+      nodes: [
+        { step: "01 • Bottleneck", title: "14-Day Pre-Match Delay", detail: "Manual handoffs between training, readiness evaluators, and matching teams stalled newly trained EAs for 14 days before client placement.", tags: ["80+ Stakeholders", "OAC Readiness"] },
+        { step: "02 • Architecture", title: "Automated Gate & Scheduling", detail: "Built automated readiness triggers, rubric checklists, and calendar routing rules connecting training graduation directly to OAC panels.", tags: ["Apps Script", "Asana Workflows"] },
+        { step: "03 • Controls", title: "Live Readiness Telemetry", detail: "Created real-time stage aging alerts flagging any candidate stuck >24 hours in evaluation or documentation review.", tags: ["Zero Bottlenecks", "SLA Alerts"] },
+        { step: "04 • Outcome", title: "35% Cycle Compression", detail: "Cut end-to-end OAC readiness turnaround time by 35% (14 days down to 9 days), accelerating client matching velocity.", tags: ["14d → 9d TAT", "+35% Velocity"] }
+      ]
+    },
+    {
+      id: 3,
+      tab: "04. CX & TrustYou Ops",
+      title: "04. 800-Account Health Monitoring & TrustYou Demand Forecasting",
+      outcome: "95%–98% CSAT Sustained",
+      context: "Combined Sigma account health dashboards and Zendesk/HubSpot routing for 800+ accounts with TrustYou hotel guest sentiment and demand forecasting.",
+      roleIndex: 3,
+      nodes: [
+        { step: "01 • Bottleneck", title: "Reactive Account & Guest Risk", detail: "High-volume daily interactions (100+/day) and seasonal hospitality demand shifts required predictive early-warning signals.", tags: ["800+ Accounts", "100+ Daily Tickets"] },
+        { step: "02 • Architecture", title: "Sigma + TrustYou Intelligence", detail: "Deployed Sigma health scoring alongside TrustYou guest sentiment & hotel demand forecasting to anticipate occupancy and service trends.", tags: ["TrustYou Forecasting", "Sigma Dashboards"] },
+        { step: "03 • Controls", title: "Zendesk & HubSpot Escalations", detail: "Configured priority routing triggers and weekly QBR executive retention briefs so account leads intervened before churn risk materialized.", tags: ["Zendesk", "HubSpot QBRs"] },
+        { step: "04 • Outcome", title: "95%–98% CSAT Excellence", detail: "Sustained 95%–98% CSAT scores across 800+ accounts and improved VIP guest retention through proactive forecasting.", tags: ["95%–98% CSAT", "Proactive Retention"] }
+      ]
+    },
+    {
+      id: 4,
+      tab: "05. Ascend Summits",
+      title: "05. Virtual & Onsite Leadership Summits (Ascend 5.0 & 6.0)",
+      outcome: "300+ Attendees • +40% Engagement",
+      context: "Orchestrated flagship virtual summits (300+ attendees, 12 speakers, 5 teams), 250-person cluster gatherings, 22-person executive offsites, and Kenya–Philippines travel.",
+      roleIndex: 4,
+      nodes: [
+        { step: "01 • Bottleneck", title: "Complex Cross-Border Logistics", detail: "Coordinating 12 speakers, 5 production teams, BEO vendor contracts, and international travel across time zones risked fragmentation.", tags: ["12 Speakers", "Kenya–Philippines"] },
+        { step: "02 • Architecture", title: "Master Run-of-Show & BEOs", detail: "Engineered minute-by-minute Zoom production runbooks, Banquet Event Orders (BEOs), and speaker rehearsal pipelines.", tags: ["Ascend 5.0 & 6.0", "BEO Governance"] },
+        { step: "03 • Controls", title: "Teaser Campaigns & Rehearsals", detail: "Launched pre-summit teaser campaigns and technical dry-runs that boosted live session participation by 40%.", tags: ["+40% Engagement", "250-Person Cluster"] },
+        { step: "04 • Outcome", title: "Flawless Multi-Format Delivery", detail: "Delivered 300+ virtual summits and the 22-person Naivasha executive offsite on budget with zero AV or travel disruptions.", tags: ["300+ Guests", "Naivasha Offsite"] }
+      ]
+    },
+    {
+      id: 5,
+      tab: "06. People & Legal Gov",
+      title: "06. Distributed Manager Onboarding & GDPR/Contract Governance",
+      outcome: "100% Compliance Across 500+ Records",
+      context: "Led Independent Operations Manager onboarding, partnered with Legal on SLAs, TOS, and MSA offboarding, and enforced GDPR & PCI-DSS data controls.",
+      roleIndex: 5,
+      nodes: [
+        { step: "01 • Bottleneck", title: "Distributed Compliance Exposure", detail: "Scaling independent managers and client contracts across jurisdictions required airtight SLA, MSA, and privacy controls.", tags: ["GDPR & PCI-DSS", "MSA / SLA"] },
+        { step: "02 • Architecture", title: "Structured Onboarding & Legal Gates", detail: "Built step-by-step manager onboarding playbooks and Legal review checklists governing TOS updates and MSA offboarding.", tags: ["Manager Onboarding", "Legal Ops"] },
+        { step: "03 • Controls", title: "500+ Record Privacy Audits", detail: "Implemented access-control hygiene and periodic compliance audits across 500+ sensitive operational and payment records.", tags: ["500+ Records", "Access Governance"] },
+        { step: "04 • Outcome", title: "Zero Audit Breaches", detail: "Maintained 100% GDPR/PCI-DSS compliance and smooth contract transitions across global leadership cohorts.", tags: ["100% Compliant", "Audit-Ready"] }
+      ]
+    },
+    {
+      id: 6,
+      tab: "07. Global Coalition",
+      title: "07. 30-Leader Global Coalition & Community Safeguarding Ops",
+      outcome: "+25% Meeting Efficiency Across 6 Countries",
+      context: "Coordinated 30+ global leaders across Kenya, India, US, UK, Philippines & Guatemala alongside safeguarding logistics for Usikimye and Kariobangi youth programs.",
+      roleIndex: 6,
+      nodes: [
+        { step: "01 • Bottleneck", title: "6-Country Coordination Friction", detail: "Aligning 30+ coalition leaders across 6 countries and grassroots community programs demanded clear M&E accountability.", tags: ["6 Countries", "30+ Leaders"] },
+        { step: "02 • Architecture", title: "M&E Trackers & Coalition Cadence", detail: "Designed cross-regional Monitoring & Evaluation (M&E) trackers and structured agenda protocols.", tags: ["M&E Frameworks", "Cross-Border"] },
+        { step: "03 • Controls", title: "Safeguarding & Field Logistics", detail: "Managed resource allocation, safeguarding protocols, and volunteer logistics for Usikimye and Kariobangi community initiatives.", tags: ["Usikimye", "Kariobangi"] },
+        { step: "04 • Outcome", title: "+25% Governance Efficiency", detail: "Lifted coalition meeting efficiency by 25% while ensuring reliable delivery of community safeguarding programs.", tags: ["+25% Efficiency", "High-Impact"] }
+      ]
+    },
+    {
+      id: 7,
+      tab: "08. Revenue & Finance",
+      title: "08. $1.2M+ Multi-Currency Reconciliation & B2B Growth",
+      outcome: "122% B2B Target ($48.2K+ Closed)",
+      context: "Closed $48.2K+ in corporate B2B hospitality bookings (122% of quota), grew VIP repeat business by 15%, reconciled $1.2M+, and cut chargeback delays by 35%.",
+      roleIndex: 7,
+      nodes: [
+        { step: "01 • Bottleneck", title: "Multi-Currency & Chargeback Lag", detail: "High-volume multi-currency night audits (300+) and disputed card chargebacks slowed cash-flow reconciliation.", tags: ["$1.2M+ Volume", "300+ Night Audits"] },
+        { step: "02 • Architecture", title: "100%-Accuracy Ledger Controls", detail: "Standardized daily Opera PMS & multi-currency reconciliation sheets plus evidence-backed chargeback response packs.", tags: ["Opera PMS", "Galileo / Hotel Link"] },
+        { step: "03 • Controls", title: "Corporate Deal Desk Pipeline", detail: "Built targeted B2B corporate account outreach and VIP loyalty follow-ups backed by TrustYou guest insights.", tags: ["B2B Deal Desk", "+15% VIP Growth"] },
+        { step: "04 • Outcome", title: "122% Target & -35% Delays", detail: "Closed $48.2K+ in B2B bookings (122% of target), achieved 100% night-audit accuracy, and cut payment delays by 35%.", tags: ["$48.2K+ B2B", "35% Faster Cash"] }
+      ]
+    },
+    {
+      id: 8,
+      tab: "09. AI Eval & Peer Edu",
+      title: "09. 2,000+ LLM Evaluations, 350+ Monthly Reports & Peer Training",
+      outcome: "90%+ Mastery • 48-Hr SLA",
+      context: "Evaluated 2,000+ LLM responses on OneForma, delivered 350+ monthly coaching evaluations within 48-hr SLAs, and authored peer training materials in hospitality.",
+      roleIndex: 8,
+      nodes: [
+        { step: "01 • Bottleneck", title: "Inconsistent AI & Staff Calibration", detail: "Both generative AI outputs and newly onboarded teams needed structured diagnostic rubrics to prevent drift and hallucinations.", tags: ["2,000+ Prompts", "350+ Monthly Reports"] },
+        { step: "02 • Architecture", title: "9-Criterion Rubrics & Peer Manuals", detail: "Applied structured V.I.P. diagnostic coaching rubrics alongside original peer-training manuals authored during hospitality leadership.", tags: ["Peer Training Author", "OneForma LLM"] },
+        { step: "03 • Controls", title: "48-Hr SLA & Mastery Trackers", detail: "Tracked progression across 350+ monthly evaluations and K–8/staff cohorts to surface skill gaps early.", tags: ["48-Hr SLA", "Mastery Analytics"] },
+        { step: "04 • Outcome", title: "90%+ Sustained Mastery", detail: "Maintained 90%+ learner and calibration mastery while raising peer-trained team readiness across operations.", tags: ["90%+ Mastery", "Zero SLA Misses"] }
+      ]
+    }
+  ];
+
+  let activeCsIndex = 0;
+  let activeNodeIndex = 0;
+
+  function renderCaseStudyTabs() {
+    const container = document.getElementById('caseStudyTabs');
+    container.innerHTML = caseStudies.map((cs, idx) => `
+      <button class="cs-tab ${idx === activeCsIndex ? 'active' : ''}" onclick="selectCaseStudy(${idx})">${cs.tab}</button>
+    `).join('');
+  }
+
+  function selectCaseStudy(idx) {
+    activeCsIndex = idx;
+    activeNodeIndex = 0;
+    renderCaseStudyTabs();
+    const cs = caseStudies[idx];
+    document.getElementById('csTitle').textContent = cs.title;
+    document.getElementById('csOutcome').textContent = cs.outcome;
+    document.getElementById('csContext').textContent = cs.context;
+    renderPipelineNodes();
+    selectPipelineNode(0);
+  }
+
+  function renderPipelineNodes() {
+    const cs = caseStudies[activeCsIndex];
+    const container = document.getElementById('pipelineNodes');
+    container.innerHTML = cs.nodes.map((n, idx) => `
+      <button class="pipe-node ${idx === activeNodeIndex ? 'active' : ''}" onclick="selectPipelineNode(${idx})">
+        <div class="pipe-step">${n.step}</div>
+        <div class="pipe-title">${n.title}</div>
+      </button>
+    `).join('');
+  }
+
+  function selectPipelineNode(nIdx) {
+    activeNodeIndex = nIdx;
+    renderPipelineNodes();
+    const node = caseStudies[activeCsIndex].nodes[nIdx];
+    document.getElementById('nodeDetailTitle').textContent = `${node.step} — ${node.title}`;
+    document.getElementById('nodeDetailBody').textContent = node.detail;
+    document.getElementById('nodeDetailTags').innerHTML = node.tags.map(t => `<span class="soft-tag">${t}</span>`).join('');
+  }
+
+  function jumpToMatchingRole() {
+    const rIdx = caseStudies[activeCsIndex].roleIndex;
+    filterBento('roles', document.querySelector('[data-filter="roles"]'));
+    selectRole(rIdx);
+  }
+
+  /* 5. 9-ROLE CAPABILITY EXPLORER */
+  const rolesData = [
+    {
+      name: "01. Operations & Chief of Staff",
+      metric: "6–9 Operating Directors • 30%–40% Backlog Drop",
+      summary: "Strategic right-hand to Founders, VPs, and Operating Directors—translating executive vision into high-accountability operating rhythms, SOPs, and audit governance.",
+      bullets: [
+        "Aligned 6–9 Operating Directors and VP/SVP cadences with 30-minute post-meeting action distribution.",
+        "Authored 10+ core operational SOPs and oversaw 500+ monthly quality audits across distributed hubs.",
+        "Reduced cross-functional execution backlogs by 30%–40% through structured Asana & Workspace governance."
+      ],
+      tools: ["Executive Cadences", "10+ SOPs", "Asana Certified", "Google Workspace", "Microsoft 365"]
+    },
+    {
+      name: "02. AI & Automation Builder",
+      metric: "67%–75% Time Saved • 12+ Point Hub Dashboard",
+      summary: "No-code/low-code automation architect building Google Apps Script engines, Custom GPTs, and Gemini workflows that eliminate repetitive manual operations.",
+      bullets: [
+        "Built the automated V.I.P. Audit Engine (Validate 1.1–1.3, Invest 2.1–2.3, Plan 3.1–3.3) with automated post-audit coaching best practices, cutting audit time from 6 hrs to 1.5 hrs.",
+        "Engineered a Hub Executive Coaching Dashboard combining 12+ telemetry points into one real-time coaching procedure view.",
+        "Deployed Custom GPTs, Gemini APIs, and 11Labs voice workflows across operations."
+      ],
+      tools: ["Google Apps Script", "Custom GPTs", "Gemini AI", "12+ Point Dashboard", "11Labs"]
+    },
+    {
+      name: "03. Technical Program & Project Mgmt",
+      metric: "35% Faster OAC TAT • 80+ Stakeholders",
+      summary: "Cross-functional program leader orchestrating complex readiness pipelines, stakeholder handoffs, and SLA-backed delivery across global teams.",
+      bullets: [
+        "Re-engineered the post-training Ops Alignment Call (OAC) readiness evaluation pipeline for newly trained EAs prior to client matching.",
+        "Cut OAC turnaround time by 35% (14 days down to 9 days) across 80+ stakeholders.",
+        "Standardized milestone tracking and escalation triggers in Asana and Power BI."
+      ],
+      tools: ["OAC Readiness Pipeline", "Asana Workflows", "SLA Governance", "Stakeholder Alignment"]
+    },
+    {
+      name: "04. CX & Customer Success Ops",
+      metric: "800+ Accounts • 95%–98% CSAT • TrustYou Forecasting",
+      summary: "Customer health and retention strategist blending account telemetry, Zendesk/HubSpot automation, and hospitality forecasting intelligence.",
+      bullets: [
+        "Monitored 800+ accounts via Sigma health dashboards and handled 100+ daily escalations at 95%–98% CSAT.",
+        "Utilized TrustYou in Guest Relations for hotel sentiment analysis and demand data forecasting.",
+        "Authored peer training materials and led colleague onboarding workshops to elevate frontline service quality."
+      ],
+      tools: ["Sigma Dashboards", "TrustYou Forecasting", "Zendesk", "HubSpot", "Peer Training"]
+    },
+    {
+      name: "05. Events, Travel & Logistics",
+      metric: "300+ Summit Attendees • +40% Engagement",
+      summary: "End-to-end producer of high-visibility virtual summits, executive offsites, BEO vendor contracts, and international executive travel.",
+      bullets: [
+        "Produced Ascend 5.0 & 6.0 virtual leadership summits (300+ attendees, 12 speakers, 5 production teams).",
+        "Executed 250-person cluster gatherings, the 22-person Naivasha executive offsite, and Kenya–Philippines travel.",
+        "Boosted pre-event engagement by 40% via structured teaser campaigns and BEO vendor controls."
+      ],
+      tools: ["Zoom Production", "BEO Management", "Executive Travel", "Summit Runbooks"]
+    },
+    {
+      name: "06. People Ops, Legal & Governance",
+      metric: "100% GDPR & PCI-DSS Compliance • 500+ Records",
+      summary: "Governance-minded operator safeguarding distributed manager onboarding, contract lifecycles, and international data privacy.",
+      bullets: [
+        "Led onboarding for Independent Operations Managers across global time zones.",
+        "Partnered with Legal teams on SLAs, Terms of Service (TOS), and MSA offboarding workflows.",
+        "Enforced GDPR & PCI-DSS compliance across 500+ sensitive client and payment records."
+      ],
+      tools: ["GDPR & PCI-DSS", "MSA / SLA / TOS", "Manager Onboarding", "Compliance Audits"]
+    },
+    {
+      name: "07. Programme & Coalition Mgmt",
+      metric: "30+ Leaders • 6 Countries • +25% Efficiency",
+      summary: "Cross-border coalition builder aligning international leaders and community safeguarding programs around measurable M&E outcomes.",
+      bullets: [
+        "Coordinated 30+ global leaders across Kenya, India, the US, UK, Philippines, and Guatemala.",
+        "Built Monitoring & Evaluation (M&E) trackers that lifted coalition meeting efficiency by 25%.",
+        "Directed safeguarding and field logistics for Usikimye and Kariobangi youth initiatives."
+      ],
+      tools: ["M&E Trackers", "6-Country Governance", "Safeguarding Ops", "Coalition Strategy"]
+    },
+    {
+      name: "08. Revenue, Deal Desk & Finance Ops",
+      metric: "$1.2M+ Reconciled • 122% B2B Quota ($48.2K+)",
+      summary: "Commercial and financial operations specialist driving corporate B2B deals, VIP retention, multi-currency audits, and chargeback defense.",
+      bullets: [
+        "Closed $48.2K+ in corporate B2B bookings (122% of target) and grew repeat VIP accounts by 15%.",
+        "Reconciled $1.2M+ in multi-currency volume and 300+ night audits at 100% accuracy.",
+        "Resolved payment chargebacks with structured evidence packs, cutting payment delays by 35%."
+      ],
+      tools: ["Opera PMS", "Galileo & Hotel Link", "B2B Deal Desk", "Multi-Currency Audits"]
+    },
+    {
+      name: "09. AI Evaluation & Learning Analyst",
+      metric: "2,000+ LLM Prompts • 350+ Monthly Coaching Reports",
+      summary: "Precision evaluator and learning architect calibrating generative AI models and human coaching performance at scale.",
+      bullets: [
+        "Evaluated 2,000+ LLM responses on OneForma for factual grounding, hallucination reduction, and schema compliance.",
+        "Delivered 350+ monthly coaching evaluations within 48-hour SLAs using the 9-point V.I.P. framework.",
+        "Sustained 90%+ mastery across K–8 learning cohorts and hospitality peer-training programs."
+      ],
+      tools: ["OneForma LLM Eval", "V.I.P. 9-Point Rubric", "Curriculum Design", "48-Hr SLA"]
+    }
+  ];
+
+  let activeRoleIdx = 0;
+  function renderRoleButtons() {
+    const grid = document.getElementById('roleButtonsGrid');
+    grid.innerHTML = rolesData.map((r, idx) => `
+      <button class="role-btn ${idx === activeRoleIdx ? 'active' : ''}" onclick="selectRole(${idx})">${r.name}</button>
+    `).join('');
+  }
+
+  function selectRole(idx) {
+    activeRoleIdx = idx;
+    renderRoleButtons();
+    const r = rolesData[idx];
+    document.getElementById('roleTitle').textContent = r.name;
+    document.getElementById('roleMetric').textContent = r.metric;
+    document.getElementById('roleSummary').textContent = r.summary;
+    document.getElementById('roleBullets').innerHTML = r.bullets.map(b => `<li>${b}</li>`).join('');
+    document.getElementById('roleTools').innerHTML = r.tools.map(t => `<span class="soft-tag">${t}</span>`).join('');
+  }
+
+  /* 6. SEARCHABLE TECH & MICRO-SKILLS MATRIX */
+  const techItems = [
+    { name: "Google Apps Script", core: true },
+    { name: "Custom GPTs & Gemini AI", core: true },
+    { name: "12+ Point Hub Coaching Dashboard", core: true },
+    { name: "V.I.P. Audit Framework (1.1–3.3)", core: true },
+    { name: "TrustYou Hotel Forecasting", core: true },
+    { name: "Google Workspace (Admin & Sheets)", core: true },
+    { name: "Microsoft 365 & Power BI", core: true },
+    { name: "Asana (Certified Workflow Specialist)", core: true },
+    { name: "Sigma Health Dashboards", core: false },
+    { name: "Zendesk & HubSpot CRM", core: false },
+    { name: "OneForma LLM Evaluation", core: false },
+    { name: "11Labs Voice AI", core: false },
+    { name: "Opera PMS", core: false },
+    { name: "Galileo GDS & Hotel Link", core: false },
+    { name: "ICDL Certified", core: false },
+    { name: "GDPR & PCI-DSS Compliance", core: false },
+    { name: "Peer Training & Curriculum Design", core: false },
+    { name: "SOP & BEO Architecture", core: false },
+    { name: "Multi-Currency Reconciliation", core: false },
+    { name: "Zoom Webinar & Summit Production", core: false }
+  ];
+
+  function filterTechStack() {
+    const q = document.getElementById('techSearchInput').value.toLowerCase().trim();
+    const cloud = document.getElementById('techCloud');
+    const filtered = techItems.filter(item => item.name.toLowerCase().includes(q));
+    cloud.innerHTML = filtered.length
+      ? filtered.map(i => `<span class="stack-chip ${i.core ? 'highlight' : ''}">${i.name}</span>`).join('')
+      : `<span style="font-size:12.5px; color:var(--text-muted);">No matching tool found—try "Apps Script", "TrustYou", "Asana", or "Opera".</span>`;
+  }
+
+  /* 7. BENTO SECTION FILTER & SLIDE DECK MODE */
+  let currentMode = 'bento';
+  let currentSlide = 0;
+
+  function filterBento(filterKey, btnEl) {
+    if (currentMode === 'slide') {
+      setViewMode('bento');
+    }
+    document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    const sections = document.querySelectorAll('.bento-section');
+    const statusBar = document.getElementById('filterStatusBar');
+    const labelName = document.getElementById('filterLabelName');
+
+    if (filterKey === 'all') {
+      sections.forEach(s => s.style.display = '');
+      statusBar.classList.remove('visible');
+    } else {
+      sections.forEach(s => {
+        s.style.display = (s.dataset.section === filterKey) ? '' : 'none';
+      });
+      labelName.textContent = btnEl ? btnEl.textContent : filterKey;
+      statusBar.classList.add('visible');
+    }
+  }
+
+  function setViewMode(mode) {
+    currentMode = mode;
+    document.getElementById('btnBentoMode').classList.toggle('active', mode === 'bento');
+    document.getElementById('btnSlideMode').classList.toggle('active', mode === 'slide');
+
+    const sections = document.querySelectorAll('.bento-section');
+    document.getElementById('filterStatusBar').classList.remove('visible');
+
+    if (mode === 'slide') {
+      document.body.classList.add('slide-mode');
+      sections.forEach(s => s.style.display = '');
+      showSlide(0);
+    } else {
+      document.body.classList.remove('slide-mode');
+      sections.forEach(s => {
+        s.classList.remove('slide-active');
+        s.style.display = '';
+      });
+    }
+  }
+
+  function showSlide(idx) {
+    const sections = Array.from(document.querySelectorAll('.bento-section'));
+    currentSlide = (idx + sections.length) % sections.length;
+    sections.forEach((s, i) => s.classList.toggle('slide-active', i === currentSlide));
+    document.getElementById('slideIndicatorText').textContent = sections[currentSlide].dataset.slideTitle;
+  }
+
+  function changeSlide(delta) {
+    showSlide(currentSlide + delta);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (currentMode === 'slide') {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    }
+  });
+
+  function openBriefModal() {
+    document.getElementById('briefModal').classList.add('open');
+  }
+  function closeBriefModal() {
+    document.getElementById('briefModal').classList.remove('open');
+  }
+
+  /* BULLETPROOF IMMEDIATE INITIALIZATION (Works locally via file:// & hosted) */
+  function initPortfolio() {
+    try { updateRoi(); } catch (e) { console.error('ROI init error:', e); }
+    try { selectCaseStudy(0); } catch (e) { console.error('Case study init error:', e); }
+    try { selectRole(0); } catch (e) { console.error('Role init error:', e); }
+    try { filterTechStack(); } catch (e) { console.error('Tech stack init error:', e); }
+  }
+
+  /* Execute immediately since script sits at bottom of body, plus load backup */
+  initPortfolio();
+  window.addEventListener('load', initPortfolio);
+</script>
+</body>
+</html>
